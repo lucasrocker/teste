@@ -1,0 +1,87 @@
+/* Basic payments styles */
+.pagamentos-page {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.payment-option:hover, .payment-option.selected {
+  border-color: #007bff;
+  background: #f0f8ff;
+}
+
+.payment-icon {
+  font-size: 2em;
+}
+
+.checkout-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.order-summary {
+  @extend .card;
+  margin-bottom: 2rem;
+}
+
+.items-list {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  padding-right: 1rem;
+}
+
+.order-item {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.order-item-img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.order-item-name {
+  font-weight: 600;
+  display: block;
+}
+
+.order-item-qty {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.order-item-price {
+  font-weight: 700;
+  color: var(--primary);
+  margin-left: auto;
+}
+

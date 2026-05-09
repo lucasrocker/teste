@@ -1,0 +1,219 @@
+.entregas-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 20px 60px -10px rgba(0,0,0,0.1);
+  border: 1px solid #e9ecef;
+}
+
+.entregas-section h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.entregas-section p {
+  font-size: 1.1rem;
+  color: #6c757d;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.delivery-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.delivery-slot {
+  position: relative;
+  background: white;
+  border: 2px solid #e9ecef;
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.delivery-slot::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #00a859, #28a745);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.delivery-slot:hover:not(.disabled)::before {
+  transform: scaleX(1);
+}
+
+.delivery-slot:hover:not(.disabled) {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  border-color: #00a859;
+}
+
+.delivery-slot.selected {
+  border-color: #00a859;
+  background: linear-gradient(135deg, #d4f1de 0%, white 100%);
+  box-shadow: 0 12px 40px rgba(0,168,89,0.15);
+  transform: translateY(-4px);
+}
+
+.delivery-slot.selected::before {
+  transform: scaleX(1);
+  background: linear-gradient(90deg, #00a859, #28a745);
+}
+
+.delivery-slot.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f8f9fa;
+  border-color: #dee2e6;
+}
+
+.delivery-slot.disabled:hover {
+  transform: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.slot-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slot-time {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #1a1a1a;
+  min-width: 120px;
+}
+
+.slot-fee {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #00a859;
+  text-shadow: 0 1px 2px rgba(0,168,89,0.2);
+}
+
+.selected-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #00a859;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,168,89,0.3);
+  animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.unavailable {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(255,107,107,0.3);
+}
+
+.selected-delivery {
+  background: linear-gradient(135deg, #d4f1de, #e8f5e8);
+  border: 2px solid #00a859;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.selected-delivery strong {
+  font-size: 1.2rem;
+  color: #00a859;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.selected-delivery span {
+  font-size: 1.1rem;
+  color: #28a745;
+  font-weight: 600;
+}
+
+.icon-delivery {
+  position: absolute;
+  top: -15px;
+  left: 20px;
+  background: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-size: 1rem;
+  color: #00a859;
+}
+
+@media (max-width: 768px) {
+  .delivery-slots {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .delivery-slot {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .slot-time {
+    font-size: 1.15rem;
+  }
+
+  .slot-fee {
+    font-size: 1.25rem;
+  }
+
+  .entregas-section {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .slot-content {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+
+  .slot-fee {
+    font-size: 1.2rem;
+  }
+}
+
